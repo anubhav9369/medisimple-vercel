@@ -1,5 +1,5 @@
 # api/simplify.py — POST /api/simplify
-# Simplifies medical text with Gemini 2.5 Flash-Lite, using the exact
+# Simplifies medical text with Gemini 3.5 Flash-Lite, using the exact
 # 6-rule prompt from the Streamlit app.
 #
 # Accepts: JSON {text} — or, for a one-call image flow,

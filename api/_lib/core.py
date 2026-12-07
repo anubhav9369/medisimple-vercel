@@ -2,7 +2,7 @@
 # Streamlit app's app.py (anubhav9369/medisimple, main).
 #
 # What changed vs. the original (Route A, audit §7):
-# - EasyOCR + PyTorch are GONE. OCR is now done by Gemini 2.5 Flash-Lite
+# - EasyOCR + PyTorch are GONE. OCR is now done by Gemini 3.5 Flash-Lite
 #   itself (multimodal vision): scanned PDF pages and images are sent to
 #   Gemini with an "extract all text verbatim" prompt. Same user-visible
 #   behaviour, no local ML, fits Vercel serverless.
@@ -33,7 +33,7 @@ import time
 import urllib.error
 import urllib.request
 
-MODEL = "gemini-2.5-flash-lite"
+MODEL = "gemini-3.5-flash-lite"  # 2.5 retired for new users (Gemini 404, 2026-12-08); Google names 3.5 as its replacement
 GEMINI_URL = (
     "https://generativelanguage.googleapis.com/v1beta/models/"
     f"{MODEL}:generateContent"
