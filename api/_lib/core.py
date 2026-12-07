@@ -133,6 +133,16 @@ def _gemini_call(parts: list, api_key: str) -> str:
         except GeminiError:
             raise
         except urllib.error.HTTPError as e:
+            # Log the real status + first 200 chars of Gemini's error body
+            # to the SERVER logs only (never to the client) so a bad key
+            # vs bad model vs quota can be told apart. Added 2026-12-08:
+            # the UI error is generic, so three live failures were
+            # undiagnosable from the browser alone.
+            try:
+                _detail = e.read().decode("utf-8", "replace")[:200]
+            except Exception:
+                _detail = ""
+            print(f"[gemini] HTTP {e.code}: {_detail}", flush=True)
             # 429 / 5xx are worth one retry; 4xx (bad key, bad request) are not.
             if e.code in (429, 500, 502, 503, 504) and attempt == 0:
                 time.sleep(1)
