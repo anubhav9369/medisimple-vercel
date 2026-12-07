@@ -1,0 +1,16 @@
+# Pinned runtime dependencies for the Vercel Python serverless functions.
+# Slimmed from the Streamlit app's 78-package pip freeze down to the
+# three packages the ported code actually needs.
+#
+# Dropped on purpose:
+# - streamlit (framework replaced by Next.js)
+# - easyocr, torch, torchvision, opencv-python-headless, scikit-image,
+#   scipy (the EasyOCR stack — ~1-2 GB installed, over Vercel's 250 MB
+#   limit; OCR is now done by Gemini vision instead)
+# - google-generativeai (Gemini is called via stdlib urllib REST)
+# - pytesseract, pdf2image (dead deps in the original, never imported)
+# - pandas, pyarrow, altair, pydeck and the rest of the freeze leftovers
+# Pins verified to exist on PyPI 2026-12-07.
+PyPDF2==3.0.1
+PyMuPDF==1.26.4
+pillow==11.3.0
